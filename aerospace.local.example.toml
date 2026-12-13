@@ -1,0 +1,15 @@
+# Machine-specific AeroSpace rules. Not committed.
+# Copy to aerospace.local.toml, adjust, then run ./build.sh to regenerate aerospace.toml.
+#
+# Find an app's bundle ID with: osascript -e 'id of app "Safari"'
+# or, with the app open: aerospace list-apps
+
+# Assign apps to workspaces
+# See: https://nikitabobko.github.io/AeroSpace/guide#on-window-detected-callback
+[[on-window-detected]]
+    if = 'test %{app-bundle-id} = com.apple.Safari'
+    run = 'move-node-to-workspace W'
+
+[[on-window-detected]]
+    if = 'test %{app-bundle-id} = com.apple.mail || test %{app-bundle-id} = com.apple.MobileSMS'
+    run = 'move-node-to-workspace M'
