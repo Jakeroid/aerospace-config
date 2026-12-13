@@ -238,6 +238,11 @@ automatically-unhide-macos-hidden-apps = false
     if = 'test %{app-bundle-id} = coing.ClockifyDesktop'
     run = ['layout tiling', 'move-node-to-workspace P']
 
+# Tile Portfolio Performance popups so they are restored correctly after switching workspaces
+[[on-window-detected]]
+    if = 'test %{app-bundle-id} = name.abuchen.portfolio.distro.product'
+    run = 'layout tiling'
+
 [[on-window-detected]]
     if = 'test %{app-bundle-id} = com.apple.iCal || test %{app-bundle-id} = com.culturedcode.ThingsMac'
     run = 'move-node-to-workspace P'
